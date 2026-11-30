@@ -14,8 +14,9 @@ reference produces as many "types" as the real data, the data alone do not suppo
 real data produce more, the test says so.
 
 The point is methodological. Change one routine setting, the covariance assumption, and the number
-of types found slides from one to ten. Held against the matched null and a set of preregistered
-criteria, none of the three instruments shows separated categories, and the test gives the same verdict whichever clustering engine you plug in. Personality is just where I tried the test out. The test is the thing I'd want others to pick up
+of types found slides from one to ten. In the preregistered analyses, the number of types found in each of the three instruments does not
+exceed what the matched null produces. Exploratory runs at other sample sizes and with other
+clustering procedures did not all agree, and the revised manuscript reports them. Personality is just where I tried the test out. The test is the thing I'd want others to pick up
 and use: it ships as an R package, [matchednull](https://CRAN.R-project.org/package=matchednull),
 now on CRAN. The manuscript received a revise-and-resubmit decision from Behavior Research Methods.
 
@@ -31,7 +32,7 @@ now on CRAN. The manuscript received a revise-and-resubmit decision from Behavio
 
 | Path | Contents |
 |---|---|
-| `R/` | analysis scripts `00`–`08`, run in order; `15`–`17` are the supplementary simulations (engine check, dimension sweep, t-copula calibration) |
+| `R/` | analysis scripts `00`–`08`, run in order; `15`–`17` are the supplementary simulations (engine check, dimension sweep, t-copula calibration); `18`–`23` are the simulations added in the revision (tutorial examples, ICL comparison, recalibration of the false-alarm table without a capped search range, overlapping groups, sample-size sweep) |
 | `prereg/` | the preregistered decision rule, specification grid, knowledge-of-data, and the sealed hold-out indices |
 | `figures/` | the figures |
 | `paper/` | the manuscript: Quarto source, plus rendered PDF and HTML |
