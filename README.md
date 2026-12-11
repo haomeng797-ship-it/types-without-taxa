@@ -15,16 +15,14 @@ real data produce more, the test says so.
 
 The point is methodological. Change one routine setting, the covariance assumption, and the number
 of types found slides from one to ten. In the preregistered analyses, the number of types found in each of the three instruments does not
-exceed what the matched null produces. Exploratory runs at other sample sizes and with other
-clustering procedures did not all agree, and the revised manuscript reports them. Personality is just where I tried the test out. The test is the thing I'd want others to pick up
+exceed what the matched null produces. Exploratory runs at other sample sizes, with other
+clustering procedures, and with other starting values did not all agree, and the revised manuscript reports them. Personality is just where I tried the test out. The test is the thing I'd want others to pick up
 and use: it ships as an R package, [matchednull](https://CRAN.R-project.org/package=matchednull),
 now on CRAN. The manuscript received a revise-and-resubmit decision from Behavior Research Methods.
 
 **Author:** Miura Meng
 
 ## Read it
-- [Read the paper (web)](https://haomeng797-ship-it.github.io/types-without-taxa/paper/tutorial_brm.html)
-- [The paper as a formatted PDF](https://haomeng797-ship-it.github.io/types-without-taxa/paper/tutorial_brm.pdf)
 - R package: https://CRAN.R-project.org/package=matchednull
 - Preregistration (OSF): https://osf.io/2ekcg
 
@@ -32,10 +30,10 @@ now on CRAN. The manuscript received a revise-and-resubmit decision from Behavio
 
 | Path | Contents |
 |---|---|
-| `R/` | analysis scripts `00`–`08`, run in order; `15`–`17` are the supplementary simulations (engine check, dimension sweep, t-copula calibration); `18`–`23` are the simulations added in the revision (tutorial examples, ICL comparison, recalibration of the false-alarm table without a capped search range, overlapping groups, sample-size sweep) |
+| `R/` | analysis scripts `00`–`08`, run in order; `15`–`17` are the supplementary simulations (engine check, dimension sweep, t-copula calibration); `18`–`23` are the simulations added in the revision (tutorial examples, ICL comparison, recalibration of the false-alarm table without a capped search range, overlapping groups, sample-size sweep); `24`–`36` were added later in the revision: the overlapping-groups and rotated skew-normal simulations with the statistic of the worked example (`24`), the worked example over a search range of one to twenty (`25`), false-alarm rates for two statistics and two ways of generating the reference data (`26`–`28b`, with `gen_twin.R`), the worked example with other reference generators and other starting values (`29`–`34`), the false-alarm rate at 8,000 cases (`35`), and the overlapping groups with a full-sample start (`36`) |
 | `prereg/` | the preregistered decision rule, specification grid, knowledge-of-data, and the sealed hold-out indices |
 | `figures/` | the figures |
-| `paper/` | the manuscript: Quarto source, plus rendered PDF and HTML |
+| `results/` | the stored outputs of the scripts, with a table of which script wrote which file (`results/README.md`); `R/37_collect_results.R` assembles the folder |
 | `data/` | `SOURCES.md`, where to obtain the public datasets (the data are not redistributed here) |
 
 ## Method, in one paragraph
@@ -48,7 +46,7 @@ continuous test. A decision rule, fixed before the held-out data were opened, de
 continuous only if all four preregistered criteria hold. See [`prereg/decision_rule.md`](prereg/decision_rule.md).
 
 ## Reproduce
-Requires R (≥ 4.4) with `mclust` and `RTaxometrics`. The datasets are public but large and are not
+Requires R (≥ 4.4) with `mclust` and `RTaxometrics`; the simulations also use `matchednull`, `sn`, `diptest`, `cluster`, and `future`. The datasets are public but large and are not
 redistributed here; obtain them via [`data/SOURCES.md`](data/SOURCES.md), score them to the
 trait/facet level, then run, in order:
 
@@ -59,8 +57,8 @@ Rscript R/02_real_grid.R                          # selected k across 14 covaria
 Rscript R/03_copula_null.R <slice> <n> <reps>     # matched-null distribution, per slice
 Rscript R/04_ccfi.R && Rscript R/05_ccfi_extract.R  # taxometric CCFI per trait
 Rscript R/06_criteria.R                           # confident-assignment + first-split shares
-Rscript R/07_figures.R                            # Figures 1 and 2
-Rscript R/08_positive_control.R                   # Figure 3 (positive-control power check; self-contained synthetic data)
+Rscript R/07_figures.R                            # Figures 1 and S1
+Rscript R/08_positive_control.R                   # Figure 2 (positive controls; self-contained synthetic data)
 ```
 
 The scripts are research code: paths and slice subsamples reflect the author's setup and may need

@@ -1,4 +1,4 @@
-# 08_positive_control.R  —  power check for the matched-null count test (Figure 3).
+# 08_positive_control.R -- positive controls for the matched-null count test (Figure 2 of the article).
 # Self-contained: generates its own synthetic data, so it runs with no external files.
 #
 # Two regimes, each compared to its OWN Gaussian-copula matched null:
@@ -9,12 +9,12 @@
 #      enters the univariate margins, which the margin-preserving null then reproduces.
 #      The test SHOULD stay quiet here -- its honest, stated blind spot.
 #
-# Writes figures/fig3_positive_control.png. Seed of record: 20260620.
+# Writes figures/fig2_positive_control.png. Seed of record: 20260620.
 # Note: compute-heavy (mclust fit across 14 models x (1 real + R nulls) x grid points).
 
 Sys.setenv(OPENBLAS_NUM_THREADS = "1", OMP_NUM_THREADS = "1", VECLIB_MAXIMUM_THREADS = "1")  # one BLAS thread per worker so the parallel fork below does not oversubscribe the cores
 suppressMessages({library(mclust); library(ggplot2)})
-FIG <- "figures"; FONT <- Sys.getenv("FIG_FONT", "sans"); dir.create(FIG, showWarnings = FALSE)
+FIG <- "figures"; dir.create(FIG, showWarnings = FALSE)
 models <- c("EII","VII","EEI","VEI","EVI","VVI","EEE","EVE","VEE","VVE","EEV","VEV","EVV","VVV")
 SEED <- 20260620L; n <- 4000L; R <- as.integer(Sys.getenv("FIG_R", "40")); p <- 5L; NC <- max(1L, parallel::detectCores() - 1L)
 
@@ -78,16 +78,28 @@ if (file.exists(CACHE)) {
   saveRDS(df, CACHE)
 }
 
+# Plot. Panel B is drawn against the distance between the two group means: the means point in random directions
+# (seed above), so the distance is a fixed multiple of Delta, 1.18 with this seed.
+source(if (file.exists("R/fig_style.R")) "R/fig_style.R" else "fig_style.R")
+stopifnot(identical(df$fired, df$real > df$hi))
+set.seed(SEED); Mb <- matrix(rnorm(2 * p), 2, p); Mb <- Mb / sqrt(rowSums(Mb^2)) / sqrt(2)
+dfac <- sqrt(sum((Mb[1, ] - Mb[2, ])^2)); isB <- !grepl("^A\\.", df$panel); df$signal[isB] <- df$signal[isB] * dfac
+df$status <- factor(outcome(df$real, df$lo, df$hi), levels = c(lab_up, lab_in))
+df$panel  <- factor(ifelse(grepl("^A\\.", df$panel),
+                           "A. Groups defined only by dependence\n(identical margins)",
+                           "B. Groups separated in their means\n(the separation enters the margins)"))
 p3 <- ggplot(df, aes(signal, real)) +
-  geom_ribbon(aes(ymin = lo, ymax = hi), fill = "#9aa0a6", alpha = .30) +
-  geom_line(color = "grey55", linewidth = .4) +
-  geom_point(aes(color = status), size = 3) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), fill = BAND) +
+  geom_line(aes(y = lo), color = BAND, linewidth = 2.2) +   # keeps a range of zero width visible
+  geom_line(color = "black", linewidth = .3) +
+  geom_point(aes(shape = status, color = status, fill = status), size = 3, stroke = .8) +
   facet_wrap(~panel, scales = "free_x") +
-  scale_color_manual(values = c("null-like" = "#9aa0a6", "detected (real > null)" = "#D1495B"), name = NULL) +
+  scale_shape_manual(values = setNames(c(21, 21), c(lab_up, lab_in)), name = NULL, drop = FALSE) +
+  scale_color_manual(values = setNames(c(RED, "black"), c(lab_up, lab_in)), name = NULL, drop = FALSE) +
+  scale_fill_manual(values = setNames(c(RED, "white"), c(lab_up, lab_in)), name = NULL, drop = FALSE) +
   scale_y_continuous(breaks = c(1, 2, 4, 6, 8, 10), limits = c(.5, 10.5)) +
-  labs(x = "type-signal strength  (A: within-component correlation;  B: centroid separation in SD)",
-       y = "selected number of types  (median k)") +
-  theme_minimal(base_size = 12, base_family = FONT) +
-  theme(legend.position = "top", panel.grid.minor = element_blank(), strip.text = element_text(face = "bold"))
-ggsave(file.path(FIG, "fig3_positive_control.png"), p3, width = 9, height = 4.6, dpi = 140, device = ragg::agg_png)
-cat("wrote figures/fig3_positive_control.png\n")
+  labs(x = "Strength of the group structure  (A: within-group correlation;  B: distance between the group means, in SD)",
+       y = "Count  (median number of components)") + th +
+  theme(panel.grid.major = element_line(colour = "#EDEDED", linewidth = .3))   # a faint grid, lighter than the band
+ggsave(file.path(FIG, "fig2_positive_control.png"), p3, width = 9, height = 4.6, dpi = DPI, device = ragg::agg_png)
+cat("wrote figures/fig2_positive_control.png\n")
