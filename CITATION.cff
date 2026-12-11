@@ -45,7 +45,8 @@ references:
         family-names: Meng
         orcid: "https://orcid.org/0009-0004-1522-1997"
     year: 2026
-    notes: "Revise-and-resubmit, Behavior Research Methods."
+    doi: "10.31234/693td"
+    notes: "Preprint on PsyArXiv; revised and resubmitted to Behavior Research Methods."
   - type: software
     title: "matchednull: Matched-Null Tests for Cluster-Count Claims"
     authors:

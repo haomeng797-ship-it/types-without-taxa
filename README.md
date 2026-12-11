@@ -18,11 +18,12 @@ of types found slides from one to ten. In the preregistered analyses, the number
 exceed what the matched null produces. Exploratory runs at other sample sizes, with other
 clustering procedures, and with other starting values did not all agree, and the revised manuscript reports them. Personality is just where I tried the test out. The test is the thing I'd want others to pick up
 and use: it ships as an R package, [matchednull](https://CRAN.R-project.org/package=matchednull),
-now on CRAN. The manuscript received a revise-and-resubmit decision from Behavior Research Methods.
+now on CRAN. The manuscript has been revised and resubmitted to Behavior Research Methods, and the preprint is on [PsyArXiv](https://doi.org/10.31234/693td).
 
 **Author:** Miura Meng
 
 ## Read it
+- Preprint (PsyArXiv): https://doi.org/10.31234/693td
 - R package: https://CRAN.R-project.org/package=matchednull
 - Preregistration (OSF): https://osf.io/2ekcg
 
@@ -78,7 +79,12 @@ and specification grid in `prereg/` are the registered versions; the confirmator
 to `prereg/decision_rule.md` was computed after the rule was locked.
 
 ## Citation
-If you use this material, please cite the registration:
+If you use this material, please cite the paper:
+
+> Meng, M. (2026). *A matched-null test of whether a reported cluster count exceeds its reference model,
+> with an application to personality types.* PsyArXiv. https://doi.org/10.31234/693td
+
+The preregistration is cited as:
 
 > Miura Meng. (2026). *Types Without Taxa: A Covariance-Matched-Null Multiverse Test of Categorical
 > versus Continuous Personality Structure.* OSF. https://osf.io/2ekcg
